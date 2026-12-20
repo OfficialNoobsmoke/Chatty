@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f7f5" />
+  <meta name="description" content="A little corner of the internet for your conversations." />
+  <title>Chatty — good conversations live here</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Chatty home"><span class="brand-mark"><svg viewBox="0 0 32 32" fill="none"><path d="M7 10.2A4.2 4.2 0 0 1 11.2 6h9.6a4.2 4.2 0 0 1 4.2 4.2v6.2a4.2 4.2 0 0 1-4.2 4.2h-4.4l-5.8 4.6v-4.6h-.6A4.2 4.2 0 0 1 5.8 16v-5.8Z" fill="currentColor"/><circle cx="12" cy="13.5" r="1.25" fill="#fff"/><circle cx="16" cy="13.5" r="1.25" fill="#fff"/><circle cx="20" cy="13.5" r="1.25" fill="#fff"/></svg></span><span>chatty<span class="brand-period">.</span></span></a>
+      <div class="sidebar-scroll">
+        <div class="sidebar-label">PUBLIC CHAT</div>
+        <nav class="room-list" aria-label="Rooms">
+          <button class="room active" data-room="lobby"><span class="room-hash">#</span><span>lobby</span><span class="room-unread hidden" aria-label="Unread messages"></span></button>
+        </nav>
+        <div class="sidebar-label people-label">PEOPLE <span class="online-count" id="online-count">0 other people</span></div>
+        <nav class="people-list" id="people-list" aria-label="Online people"></nav>
+        <div class="sidebar-label people-label">PRIVATE MESSAGES</div>
+        <nav class="people-list" id="contacts-list" aria-label="Private conversations"></nav>
+      </div>
+      <button class="profile" id="profile"><span class="avatar you-avatar" id="profile-avatar">?<span class="online-dot"></span></span><span class="profile-meta"><strong id="profile-name">Choose your name</strong><small><span class="status-indicator"></span>Set your name</small></span><span class="profile-menu">···</span></button>
+    </aside>
+    <section class="main-panel">
+      <header class="topbar"><button class="mobile-menu icon-button" id="mobile-menu" aria-label="Open menu">☰</button><div class="crumb"><span>Chatty</span><span class="crumb-slash">/</span><strong id="crumb-title">lobby</strong></div><div class="top-actions"><span class="connection-state" id="connection-state"><i></i><span id="connection-label">Connecting</span></span><button class="icon-button search-launch" id="search-launch" title="Search conversations"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.6 15.6 4.2 4.2"/></svg><span>Search</span><kbd>⌘ K</kbd></button><button type="button" class="notification-button" id="notifications-button" title="No unread messages" aria-label="No unread messages"><svg viewBox="0 0 24 24" fill="none"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="notification-badge hidden" id="notification-count">0</span></button><span class="mini-avatar" id="mini-avatar">?</span></div></header>
+      <div class="conversation" id="conversation">
+        <section class="welcome" id="welcome"><div class="welcome-pill"><span class="pulse"></span> live chat · <span id="welcome-online">0 people online</span></div><h1>Good conversations<br>live <em>here.</em></h1><p>Say hello in the lobby, or pick someone<br>online to start a private chat.</p><div class="welcome-arrow"><span>Start wherever</span><span>↓</span></div></section>
+        <div class="channel-intro hidden" id="channel-intro"><span class="channel-icon">#</span><h2 id="intro-title">lobby</h2><p id="intro-description">A public conversation for everyone online.</p><div class="start-note">This is the beginning of <strong id="intro-room-name">#lobby</strong></div></div>
+        <div class="message-list" id="message-list" aria-live="polite"></div>
+        <div class="typing hidden" id="typing"><span class="typing-dots"><i></i><i></i><i></i></span><span id="typing-label">someone is typing</span></div>
+      </div>
+      <footer class="composer-area"><form class="composer" id="composer"><button type="button" class="composer-plus" id="attach-button" title="Add attachment">＋</button><label class="sr-only" for="message-input">Write a message</label><textarea id="message-input" rows="1" placeholder="Message #lobby…" maxlength="2000"></textarea><div class="composer-tools"><button type="button" class="icon-button emoji-button" id="emoji-button" title="Add emoji">☺</button><button type="submit" class="send-button" id="send-button" aria-label="Send message" title="Send message"><svg viewBox="0 0 24 24" fill="none"><path d="m5 12 14-7-5.3 14-2.6-5.1L5 12Z" fill="currentColor"/><path d="m11.1 13.9 4.7-5.1" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg></button></div></form><div class="composer-hint"><span>Keep it kind. Keep it you.</span><span><kbd>↵</kbd> to send <span class="hint-sep">·</span> <kbd>shift ↵</kbd> for a new line</span></div></footer>
+    </section>
+    <div class="toast hidden" id="toast"></div>
+    <div class="modal-backdrop hidden" id="name-modal"><section class="name-card" role="dialog" aria-modal="true" aria-labelledby="name-heading"><span class="modal-sparkle">✳</span><h2 id="name-heading">Welcome to Chatty</h2><p>Choose the name others will see in chat.</p><form id="name-form"><label for="name-input">YOUR NAME</label><input id="name-input" maxlength="32" placeholder="e.g. Sam" required><div class="name-error" id="name-error"></div><button class="primary-button">Join the chat <span>→</span></button></form></section></div>
+  </main><script src="client.js"></script>
+</body>
+</html>
